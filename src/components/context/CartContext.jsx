@@ -6,11 +6,10 @@ export const CartContext = createContext()
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([])
 
-    const refreshCart = () => {
+    const refreshCart = () =>
         getCart()
-            .then(setCartItems)
+            .then(data => setCartItems(data || []))
             .catch(() => setCartItems([]))
-    }
 
     useEffect(() => {
         refreshCart()
